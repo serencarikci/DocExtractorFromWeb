@@ -1,0 +1,14 @@
+# Optional Tomcat smoke host only. Primary target is Oracle WebLogic.
+services:
+  tomcat:
+    image: tomcat:9.0-jdk8-temurin
+    ports:
+      - "7001:8080"
+    volumes:
+      - ./backend/Release/DocExtractorFromWeb.war:/usr/local/tomcat/webapps/DocExtractorFromWeb.war
+      - document_data:/usr/local/tomcat/DocExtractorFromWeb
+    environment:
+      CATALINA_OPTS: "-Duser.dir=/usr/local/tomcat"
+
+volumes:
+  document_data:

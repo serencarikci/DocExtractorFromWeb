@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+  <Properties>
+    <Property name="LOG_DIR">${sys:doc.extractor.log.dir:-Log}</Property>
+    <Property name="APP_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %c{1.} - %msg%n</Property>
+    <Property name="ACCESS_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %msg%n</Property>
+  </Properties>
+
+  <Appenders>
+    <Console name="Console" target="SYSTEM_OUT">
+      <PatternLayout pattern="${APP_PATTERN}"/>
+    </Console>
+
+    <RollingFile name="AppFile"
+                 fileName="${LOG_DIR}/app.log"
+                 filePattern="${LOG_DIR}/app-%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="${APP_PATTERN}"/>
+      <Policies>
+        <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+        <SizeBasedTriggeringPolicy size="20 MB"/>
+      </Policies>
+      <DefaultRolloverStrategy max="14"/>
+    </RollingFile>
+
+    <RollingFile name="AccessFile"
+                 fileName="${LOG_DIR}/access.log"
+                 filePattern="${LOG_DIR}/access-%d{yyyy-MM-dd}-%i.log.gz">
+      <PatternLayout pattern="${ACCESS_PATTERN}"/>
+      <Policies>
+        <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+        <SizeBasedTriggeringPolicy size="20 MB"/>
+      </Policies>
+      <DefaultRolloverStrategy max="14"/>
+    </RollingFile>
+  </Appenders>
+
+  <Loggers>
+    <Logger name="APP" level="debug" additivity="false">
+      <AppenderRef ref="AppFile" level="debug"/>
+      <AppenderRef ref="Console" level="info"/>
+    </Logger>
+
+    <Logger name="ACCESS" level="info" additivity="false">
+      <AppenderRef ref="AccessFile" level="info"/>
+    </Logger>
+
+    <Root level="info">
+      <AppenderRef ref="AppFile"/>
+      <AppenderRef ref="Console"/>
+    </Root>
+  </Loggers>
+</Configuration>

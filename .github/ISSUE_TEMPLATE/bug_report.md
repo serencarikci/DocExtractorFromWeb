@@ -15,4 +15,4 @@ about: Report a problem in DocExtractorFromWeb
 
 - Java version:
 - Container (Jetty / Tomcat / other):
-- `config.env` source_provider / storage_provider (no secrets):
+- `config.env` source_provider / storage_provider (no secrets; copy from `resources/config.env.example`):

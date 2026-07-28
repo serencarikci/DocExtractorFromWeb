@@ -35,6 +35,11 @@ Default listen port example: `7001`.
 | `http://localhost:7001/DocExtractorFromWeb/Extractor?func=getconfig` | Extractor |
 | `http://localhost:7001/DocExtractorFromWeb/Extractor?func=extract&resource_type=contact&resource_id=10002` | Extractor |
 
+## Config
+
+- Template: `resources/config.env.example` (first-run bootstrap + developer copy source)
+- Real file: copy example to runtime `config.env` (gitignored, not packaged into the WAR)
+
 ## Logging (Log4j2)
 
 - Config: `resources/log4j2.xml`

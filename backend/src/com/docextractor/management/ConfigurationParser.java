@@ -1,10 +1,8 @@
 package com.docextractor.management;
 
-import com.docextractor.util.Handler;
 import com.docextractor.util.StringUtils;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Set;
@@ -18,7 +16,6 @@ public class ConfigurationParser<T> {
     private final String propertyFileName;
     private final String urlParent;
     private final Class<T> configClazz;
-    private HashMap<String, T> systemConfigMap;
 
     public ConfigurationParser(String propertyFileName, String urlParent, Class<T> configClazz) {
         this.propertyFileName = propertyFileName;
@@ -30,16 +27,10 @@ public class ConfigurationParser<T> {
         Ini ini = new Ini();
         File envFile = new File(urlParent + File.separator + this.propertyFileName);
         if (envFile.exists()) {
-            Handler handler = new Handler();
-            InputStream input = handler.readFile(envFile.getAbsolutePath());
-            try {
-                ini.load(input);
-            } finally {
-                input.close();
-            }
+            ini.load(envFile);
         }
 
-        systemConfigMap = new HashMap<String, T>();
+        HashMap<String, T> systemConfigMap = new HashMap<String, T>();
         Field[] configClazzFieldList = configClazz.getDeclaredFields();
 
         Section appSection = ini.get(APP_CONFIG_KEY);
@@ -117,9 +108,5 @@ public class ConfigurationParser<T> {
         } else if (configClazzField.getType() == double.class && !StringUtils.isNullOrEmpty(data)) {
             configClazzField.setDouble(newConfigClazz, Double.parseDouble(data.trim()));
         }
-    }
-
-    public HashMap<String, T> getSystemConfigMap() {
-        return systemConfigMap;
     }
 }

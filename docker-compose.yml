@@ -1,4 +1,3 @@
-# Optional Tomcat smoke host only. Primary target is Oracle WebLogic.
 services:
   tomcat:
     image: tomcat:9.0-jdk8-temurin

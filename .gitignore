@@ -1,11 +1,15 @@
 .env
 .env.*
 !.env.example
+config.env
+**/config.env
+!config.env.example
+!**/config.env.example
 **/target/
 **/Release/*.war
 **/DocExtractorFromWeb/
 **/Documents/
-**/Log/
+DocExtractorFromWeb/Log/
 **/app.log
 **/access.log
 **/*app-*.log*

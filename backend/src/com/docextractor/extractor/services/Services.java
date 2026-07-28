@@ -16,7 +16,7 @@ public final class Services {
     private Services() {
     }
 
-    public static void doProcess(Map<String, String> params, String body, JsonResponse response) throws Exception {
+    public static void doProcess(Map<String, String> params, JsonResponse response) throws Exception {
         String func = params.get("func");
         if (StringUtils.isNullOrEmpty(func)) {
             throw new ServiceException(-9, "func is null.");

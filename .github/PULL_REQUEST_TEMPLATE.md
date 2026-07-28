@@ -1,7 +1,5 @@
 ## Summary
 
-<!-- What changed and why? -->
-
 ## Type of change
 
 - [ ] Feature

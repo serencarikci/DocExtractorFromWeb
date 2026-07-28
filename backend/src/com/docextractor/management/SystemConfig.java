@@ -12,8 +12,6 @@ public class SystemConfig {
     private boolean mockEnabled = true;
     private String zendeskSellBaseUrl = "https://api.example.invalid";
     private String zendeskSellApiToken = "";
-    private String googleDriveCredentialsPath = "";
-    private String googleDriveRootFolderId = "";
     private String defaultResourceType = "contact";
     private String defaultResourceId = "10002";
     private String defaultTargetFolder = "demo-contact-10002";
@@ -57,14 +55,6 @@ public class SystemConfig {
 
     public String getZendeskSellApiToken() {
         return zendeskSellApiToken;
-    }
-
-    public String getGoogleDriveCredentialsPath() {
-        return googleDriveCredentialsPath;
-    }
-
-    public String getGoogleDriveRootFolderId() {
-        return googleDriveRootFolderId;
     }
 
     public String getDefaultResourceType() {

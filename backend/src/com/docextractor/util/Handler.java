@@ -1,17 +1,12 @@
 package com.docextractor.util;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
 public class Handler {
-
-    public InputStream readFile(String path) throws IOException {
-        return new FileInputStream(path);
-    }
 
     public void writeStreamToFile(InputStream input, File target) throws IOException {
         File parent = target.getParentFile();

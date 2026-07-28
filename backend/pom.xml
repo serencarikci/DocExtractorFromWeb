@@ -19,12 +19,6 @@
 
   <dependencies>
     <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>javax.servlet-api</artifactId>
-      <version>3.0.1</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
       <groupId>javax</groupId>
       <artifactId>javaee-web-api</artifactId>
       <version>6.0</version>
@@ -39,11 +33,6 @@
       <groupId>com.google.code.gson</groupId>
       <artifactId>gson</artifactId>
       <version>2.8.9</version>
-    </dependency>
-    <dependency>
-      <groupId>commons-io</groupId>
-      <artifactId>commons-io</artifactId>
-      <version>2.11.0</version>
     </dependency>
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>
@@ -77,6 +66,8 @@
         <directory>resources</directory>
         <excludes>
           <exclude>**/*.java</exclude>
+          <exclude>config.env</exclude>
+          <exclude>**/*.env</exclude>
         </excludes>
       </resource>
     </resources>
@@ -117,7 +108,7 @@
           <warSourceDirectory>WebContent</warSourceDirectory>
           <outputDirectory>${project.basedir}/Release</outputDirectory>
           <failOnMissingWebXml>true</failOnMissingWebXml>
-          <packagingExcludes>WEB-INF/lib/javax.servlet-api-*.jar,WEB-INF/lib/javaee-web-api-*.jar</packagingExcludes>
+          <packagingExcludes>WEB-INF/lib/javaee-web-api-*.jar</packagingExcludes>
         </configuration>
       </plugin>
       <plugin>

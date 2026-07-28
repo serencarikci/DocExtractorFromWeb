@@ -33,16 +33,16 @@ public class Admin extends HttpServlet {
     @Override
     public void init(ServletConfig config) throws ServletException {
         super.init(config);
-        setContextName(CONTEXT_NAME);
-        setContextPath(System.getProperty("user.dir") + File.separator + contextName);
+        contextName = CONTEXT_NAME;
+        contextPath = System.getProperty("user.dir") + File.separator + contextName;
 
         try {
             InitStructure.initAll(contextPath);
             LogInitializer.init(contextPath);
             AppLog.info("Admin starting");
-            setConfigurationParser(
-                    new ConfigurationParser<SystemConfig>(CONFIG_FILE_NAME, contextPath, SystemConfig.class));
-            setSystemConfigMap(configurationParser.loadConfigFromFile());
+            configurationParser = new ConfigurationParser<SystemConfig>(CONFIG_FILE_NAME, contextPath,
+                    SystemConfig.class);
+            systemConfigMap = configurationParser.loadConfigFromFile();
             AppLog.info("Admin started. contextPath={}", contextPath);
             AppLog.debug("Loaded config sections={}", systemConfigMap.keySet());
         } catch (Exception e) {
@@ -72,20 +72,12 @@ public class Admin extends HttpServlet {
                 throw new ServiceException(-9, "func is null.");
             }
 
-            if ("getversion".equalsIgnoreCase(func)) {
-                AppLog.debug("Admin getversion requested");
-                json.sendOk(buildGetVersion("Admin"));
-                return;
-            }
-
-            if ("getconfig".equalsIgnoreCase(func)) {
-                AppLog.debug("Admin getconfig requested");
-                json.sendOk(buildGetConfig());
+            if (handleCommonFunc("Admin", func, json)) {
                 return;
             }
 
             if ("reloadConfig".equalsIgnoreCase(func)) {
-                setSystemConfigMap(configurationParser.loadConfigFromFile());
+                systemConfigMap = configurationParser.loadConfigFromFile();
                 AppLog.info("Config reloaded. sections={}", systemConfigMap.keySet());
                 Map<String, Object> body = new LinkedHashMap<String, Object>();
                 body.put("code", Integer.valueOf(0));
@@ -103,6 +95,20 @@ public class Admin extends HttpServlet {
             AppLog.error("Admin unexpected error", ex);
             json.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, -1, "internal error");
         }
+    }
+
+    public static boolean handleCommonFunc(String servletName, String func, JsonResponse json) throws IOException {
+        if ("getversion".equalsIgnoreCase(func)) {
+            AppLog.debug("{} getversion requested", servletName);
+            json.sendOk(buildGetVersion(servletName));
+            return true;
+        }
+        if ("getconfig".equalsIgnoreCase(func)) {
+            AppLog.debug("{} getconfig requested", servletName);
+            json.sendOk(buildGetConfig());
+            return true;
+        }
+        return false;
     }
 
     public static Map<String, Object> buildGetVersion(String servletName) {
@@ -129,7 +135,8 @@ public class Admin extends HttpServlet {
         safe.put("zendesk_sell_base_url", app.getZendeskSellBaseUrl());
         safe.put("zendesk_sell_api_token_configured",
                 Boolean.valueOf(!StringUtils.isNullOrEmpty(app.getZendeskSellApiToken())
-                        && !"dummy-token".equals(app.getZendeskSellApiToken())));
+                        && !"dummy-token".equals(app.getZendeskSellApiToken())
+                        && !"REPLACE_ME".equals(app.getZendeskSellApiToken())));
         safe.put("default_resource_type", app.getDefaultResourceType());
         safe.put("default_resource_id", app.getDefaultResourceId());
         Map<String, Object> body = new LinkedHashMap<String, Object>();
@@ -145,31 +152,7 @@ public class Admin extends HttpServlet {
         return systemConfigMap.get(ConfigurationParser.APP_CONFIG_KEY);
     }
 
-    public static HashMap<String, SystemConfig> getSystemConfigMap() {
-        return systemConfigMap;
-    }
-
     public static String getContextPathValue() {
         return contextPath;
-    }
-
-    public static String getContextNameValue() {
-        return contextName;
-    }
-
-    private static void setContextPath(String value) {
-        contextPath = value;
-    }
-
-    private static void setContextName(String value) {
-        contextName = value;
-    }
-
-    private static void setSystemConfigMap(HashMap<String, SystemConfig> value) {
-        systemConfigMap = value;
-    }
-
-    private static void setConfigurationParser(ConfigurationParser<SystemConfig> value) {
-        configurationParser = value;
     }
 }

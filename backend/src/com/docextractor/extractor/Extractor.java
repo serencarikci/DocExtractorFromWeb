@@ -7,7 +7,6 @@ import com.docextractor.management.log.AppLog;
 import com.docextractor.util.JsonResponse;
 import com.docextractor.util.ServiceException;
 import com.docextractor.util.StringUtils;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -48,21 +47,11 @@ public class Extractor extends HttpServlet {
                 throw new ServiceException(-9, "func is null.");
             }
 
-            if ("getversion".equalsIgnoreCase(func)) {
-                AppLog.debug("Extractor getversion requested");
-                json.sendOk(Admin.buildGetVersion("Extractor"));
+            if (Admin.handleCommonFunc("Extractor", func, json)) {
                 return;
             }
 
-            if ("getconfig".equalsIgnoreCase(func)) {
-                AppLog.debug("Extractor getconfig requested");
-                json.sendOk(Admin.buildGetConfig());
-                return;
-            }
-
-            Map<String, String> params = readParams(request);
-            String body = readBody(request);
-            Services.doProcess(params, body, json);
+            Services.doProcess(readParams(request), json);
         } catch (ServiceException ex) {
             AppLog.error("Extractor service error code={} message={}", Integer.valueOf(ex.getCode()), ex.getMessage());
             json.sendError(HttpServletResponse.SC_OK, ex.getCode(), ex.getMessage());
@@ -80,15 +69,5 @@ public class Extractor extends HttpServlet {
             params.put(name, request.getParameter(name));
         }
         return params;
-    }
-
-    private String readBody(HttpServletRequest request) throws IOException {
-        StringBuilder sb = new StringBuilder();
-        BufferedReader reader = request.getReader();
-        String line;
-        while ((line = reader.readLine()) != null) {
-            sb.append(line);
-        }
-        return sb.toString();
     }
 }
